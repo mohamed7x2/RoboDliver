@@ -1,5 +1,4 @@
-RoboDliver - Phase 2
-Team Name: The Wolves
+
 
 HOW TO RUN
 Open this folder (robodliver) in Visual Studio Code.
