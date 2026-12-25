@@ -1,0 +1,46 @@
+RoboDliver - Test Results
+Run with: python tests.py
+All 4 tests passed.
+
+Test 1 - Normal, empty map
+What was tested: A* and UCS on an empty 10x10 map,
+start (0, 0), goal (9, 9).
+Expected result: Both find a path, cost 18, length 18 steps.
+Actual result: PASS - A* cost 18, length 18. UCS cost 18, length 18.
+
+Test 2 - Normal, obstacle detour
+What was tested: Partial wall in column 5, rows 0 to 7,
+gap open at rows 8 and 9. A* and UCS must go around it.
+Expected result: Both find a path, and the path never
+crosses an obstacle cell.
+Actual result: PASS - A* cost 18, length 18. UCS cost 18,
+length 18. No obstacle cell in either path.
+
+Test 3 - Normal, slow zone
+What was tested: Goal at (0, 4). Short route on row 0
+crosses 3 slow zone cells, cost 3 + 3 + 3 + 1 = 10, length 4.
+Longer free route on row 1 costs 6, length 6.
+Expected result: Both choose the lower total cost route,
+cost 6, not the short slow route cost 10.
+Actual result: PASS - A* cost 6, length 6. UCS cost 6, length 6.
+
+Test 4 - Difficult / invalid, no path and bad inputs
+What was tested: Full wall across row 5, all columns,
+blocks the map. Invalid inputs: set_start on an obstacle,
+set_start outside the map, set_start equal to the goal.
+Expected result: No path (None) for A* and UCS, and all
+invalid set_start calls return False.
+Actual result: PASS - A* path None, UCS path None.
+set_start on obstacle False, outside map False,
+equal to goal False.
+
+Summary: Passed 4 of 4 tests.
+
+Expanded nodes (same optimal cost for both algorithms):
+Test 1 - Empty map:       A* expanded 19,  UCS expanded 100
+Test 2 - Obstacle detour: A* expanded 19,  UCS expanded 66
+Test 3 - Slow zone:       A* expanded 8,   UCS expanded 24
+Test 4 - No path:         A* expanded 50,  UCS expanded 50
+A* expands fewer nodes because the Manhattan heuristic guides
+the search toward the goal. When f values are equal, A* picks
+the node with the lowest h (closest to the goal).

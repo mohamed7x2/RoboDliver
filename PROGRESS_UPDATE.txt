@@ -1,0 +1,60 @@
+RoboDliver - Phase 2 Progress Update
+Team Name: The Wolves
+Course: Artificial Intelligence (AIE111)
+Team Members:
+1. Mohamed Ahmed Hassan Ghdban - 25100157
+2. Abdelrahman Ahmed Barakat - 25100123
+3. Hassan Mohamed Hassan Elqarnshawy - 25100153
+4. Mohamed Khaled Shaaban Zaki - 25102421
+5. Ibrahim Atef Saad Elzibaq - 25103044
+
+WHAT WE BUILT
+A working robot delivery pathfinder in basic Python with a
+simple Tkinter interface. The code uses plain functions, lists
+and dictionaries, in the same style as the course labs
+(no classes): make_grid() builds the map dictionary,
+astar_search() and ucs_search() run the search, and run_ui()
+opens the window. The user builds a 10x10 map, chooses
+the start and goal cells, adds obstacles and slow zones, and
+the robot finds the cheapest route.
+
+STATE, ACTIONS, AND GOAL
+- Starting state: the robot at the start cell chosen by the user.
+- State: the robot position (row, column) on the 10x10 grid.
+- Actions: move up, down, left, or right (4 directions only,
+  no diagonal). Obstacle cells are blocked and cannot be entered.
+- Action cost: entering a free cell costs 1, entering a slow
+  zone cell costs 3.
+- Goal: reach the goal cell with the lowest total cost.
+
+AI APPROACH
+- Main algorithm: A* search, f(n) = g(n) + h(n), where g(n) is
+  the cost so far and h(n) is the Manhattan distance to the goal.
+- Baseline for comparison: Uniform Cost Search (UCS), which
+  uses g(n) only.
+- A visited list prevents repeated states from being
+  expanded again.
+
+ROBUSTNESS
+- Wrong inputs are rejected: start or goal on an obstacle,
+  outside the map, or start equal to goal.
+- If no route exists, the program shows: NO SOLUTION
+
+RESULTS SHOWN
+Path found or not, total cost, path length, number of expanded
+cells, and running time, shown as simple result lines under
+the map (Compare Both shows the A* line and the UCS line).
+Buttons: Start, Goal, Obstacle, Slow Zone, Erase, Run A*,
+Run UCS, Compare Both, Clear Path, Reset Map.
+Explored cells are colored light blue and the final path
+is blue.
+
+TESTS
+Three normal cases and one difficult/invalid case were tested
+(empty map, obstacle detour, slow zone choice, full wall with
+no path plus invalid inputs). All 4 tests passed.
+See TEST_RESULTS.txt, or run: python tests.py
+
+HOW TO RUN
+Open the robodliver folder in Visual Studio Code, open a
+terminal in that folder, and run: python main.py
